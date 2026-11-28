@@ -1,4 +1,3 @@
-//expenses = null ? []: localStorage.getItem(JSON.parse(expenses))
 const savedExpenses = localStorage.getItem('expenses');
 
 
@@ -16,18 +15,20 @@ function addExpense() {
 
     const expenseAmountElement = document.querySelector('#expense-amount')
     const expenseAmount = expenseAmountElement.value;
+    const convertExpenseAmount = Number(expenseAmount);
 
 
-    if(expenseName === '' || expenseAmount === '') {
+    if(expenseName === '' || expenseAmount === '' || expenseAmount <= 0 || Number.isNaN(convertExpenseAmount)) {
         return
     }
+
 
     expenseNameElement.value = ''
     expenseAmountElement.value = ''
 
     const expense = {
         name: expenseName,
-        amount: expenseAmount
+        amount: convertExpenseAmount
     };
     expenses.push(expense)
 
@@ -84,7 +85,6 @@ function editExpense(index) {
     editingAmount.amount = newAmount
     displayExpenses();
 }
-
 
 
 displayExpenses();
