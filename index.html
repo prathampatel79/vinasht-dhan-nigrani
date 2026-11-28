@@ -1,0 +1,37 @@
+<!-- 
+first task: Build a simple Expense Tracker using vanilla JavaScript.
+No React. No tutorials. No AI-generated code.
+Requirements:
+1. Add an expense with a name and amount.
+2. Display all added expenses.
+3. Show the total expenses.
+4. Delete an expense.
+5. Prevent empty names and invalid amounts.
+Rules:
+- Use HTML, CSS and JavaScript.
+- Use DOM manipulation.
+- Use arrays and objects.
+- Don't worry about making it beautiful.
+- You can use Google or MDN documentation.
+- Try independently before asking me for help. 
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" placeholder="expense" id="expense-name">
+    <input type="number" placeholder="expense amount" id="expense-amount">
+    <button id="add-expense-button" onclick="addExpense()">Add Expense</button>
+    <div id="expense-input-card"></div>
+    <div id="expense-display-card"></div>
+    <div id="total-expense">Total amount: ₹0</div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
