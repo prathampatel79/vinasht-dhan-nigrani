@@ -8,8 +8,25 @@
 <body>
     <input type="text" placeholder="expense" id="expense-name">
     <input type="number" placeholder="expense amount" id="expense-amount">
+    <label for="category">Choose a category:</label>
+    <select name="category" id="category">
+        <option value="food">Food</option>
+        <option value="travel">Travel</option>
+        <option value="shopping">Shopping</option>
+        <option value="education">Education</option>
+        <option value="other">Other</option>
+    </select>
+
     <button id="add-expense-button" onclick="addExpense()">Add Expense</button>
     <div id="expense-input-card"></div>
+    <select id="filter-category">
+        <option value="all">All Categories</option>
+        <option value="food">Food</option>
+        <option value="travel">Travel</option>
+        <option value="shopping">Shopping</option>
+        <option value="education">Education</option>
+        <option value="other">Other</option>
+    </select>
     <div id="expense-display-card"></div>
     <div id="total-expense">Total amount: ₹0</div>
 
