@@ -15,12 +15,12 @@ function addExpense() {
 
     const expenseAmountElement = document.querySelector('#expense-amount')
     const expenseAmount = expenseAmountElement.value;
-    const convertExpenseAmount = Number(expenseAmount);
+    const convertedExpenseAmount = Number(expenseAmount);
 
     const categoryElement = document.querySelector('#category')
     const expenseCategory = categoryElement.value
 
-    if(expenseName === '' || expenseAmount === '' || expenseAmount <= 0 || Number.isNaN(convertExpenseAmount)) {
+    if(expenseName === '' || expenseAmount === '' || expenseAmount <= 0 || Number.isNaN(convertedExpenseAmount)) {
         return
     }
 
@@ -30,7 +30,7 @@ function addExpense() {
 
     const expense = {
         name: expenseName,
-        amount: convertExpenseAmount,
+        amount: convertedExpenseAmount,
         category: expenseCategory
     };
     expenses.push(expense)
@@ -63,7 +63,7 @@ function displayExpenses() {
         displayString += `
         name: ${filteredExpenses[i].name}, amount: ${filteredExpenses[i].amount},
         category: ${filteredExpenses[i].category}
-        <button onclick="editExpense(${i})">Edit Expense</button><button onclick="deleteExpense(${i})">Delete</button><br>
+        <button onclick="editExpense(${expenses.indexOf(filteredExpenses[i])})">Edit Expense</button><button onclick="deleteExpense(${expenses.indexOf(filteredExpenses[i])})">Delete</button><br>
         `
     }
     displayElement.innerHTML = displayString
@@ -73,14 +73,29 @@ function displayExpenses() {
 
 
 function calculateTotalExpense() {
-    const totalExpenseElement = document.querySelector('#total-expense')
+    const totalExpenseSpan = document.querySelector('#total-expense-span')
+    const totalCategoryExpenseSpan = document.querySelector('#category-total-span')
+    const categoryName = document.querySelector('#category-name-span')
+
+
     let total = 0;
     expenses.forEach(expense => {
-        let converedAmount = Number(expense.amount)
+        let converedAmount = expense.amount
         total += converedAmount
     });
+    totalExpenseSpan.innerHTML = total
 
-    totalExpenseElement.innerHTML = `Total amount: ₹${total}`
+
+    const selectedCategory = dropdownElement.value;
+    let filteredTotal = 0
+    const filteredExpenses = selectedCategory === 'all' ? expenses : expenses.filter(expense => {
+        return expense.category.toLowerCase() === selectedCategory;
+    })
+    filteredExpenses.forEach(expense => {
+        filteredTotal += expense.amount
+    })
+    totalCategoryExpenseSpan.innerHTML = filteredTotal
+    categoryName.innerHTML = selectedCategory === 'all' ? 'All categories' : selectedCategory
 
 }
 
@@ -93,7 +108,7 @@ function editExpense(index) {
     if(newName === null || newAmount === null) {
         return
     }
-//both prompt asks for new value
+    //both prompt asks for new value
     editingAmount.name = newName
     editingAmount.amount = newAmount
     displayExpenses();
@@ -104,7 +119,6 @@ const dropdownElement = document.querySelector('#filter-category')
 addEventListener('change', () => {
     displayExpenses()
     //console.log(dropdownElement.value)
-    console.log(displayExpenses())
 })
 
 
