@@ -1,5 +1,17 @@
 const savedExpenses = localStorage.getItem('expenses');
 
+const dropdownElement = document.querySelector('#filter-category');
+
+dropdownElement.addEventListener('change', () => {
+    displayExpenses();
+});
+
+
+const searchExpenseElement = document.querySelector('#search-expense')
+searchExpenseElement.addEventListener('input', () => {
+    displayExpenses();
+});
+
 
 const expenses = savedExpenses === null ? [] : JSON.parse(savedExpenses);
 
@@ -34,6 +46,7 @@ function addExpense() {
         category: expenseCategory
     };
     expenses.push(expense)
+    console.log('New expense:', expense);
 
     displayExpenses();
     calculateTotalExpense();
@@ -49,21 +62,32 @@ function deleteExpense(index) {
 
 
 function displayExpenses() {
-    const selectedCategory = dropdownElement.value;
+    const selectedCategory = dropdownElement.value.toLowerCase();
+    console.log('Selected:', selectedCategory);
+    console.log('Stored categories:', expenses.map(expense => expense.category));
+
     const filteredExpenses = selectedCategory === 'all' ? expenses : expenses.filter(expense => {
         return expense.category.toLowerCase() === selectedCategory;
     })
 
+    const searchExpense = searchExpenseElement.value.trim().toLowerCase()
+
+    let searchedExpenses =
+    filteredExpenses.filter(expense => {
+        return expense.name.toLowerCase().includes(searchExpense)
+    })
+
+    
 
     calculateTotalExpense();
     const displayElement = document.querySelector('#expense-display-card')
     let displayString = '';
 
-    for(let i = 0; i < filteredExpenses.length; i++) {
+    for(let i = 0; i < searchedExpenses.length; i++) {
         displayString += `
-        name: ${filteredExpenses[i].name}, amount: ${filteredExpenses[i].amount},
-        category: ${filteredExpenses[i].category}
-        <button onclick="editExpense(${expenses.indexOf(filteredExpenses[i])})">Edit Expense</button><button onclick="deleteExpense(${expenses.indexOf(filteredExpenses[i])})">Delete</button><br>
+        name: ${searchedExpenses[i].name}, amount: ${searchedExpenses[i].amount},
+        category: ${searchedExpenses[i].category}
+        <button onclick="editExpense(${expenses.indexOf(searchedExpenses[i])})">Edit Expense</button><button onclick="deleteExpense(${expenses.indexOf(searchedExpenses[i])})">Delete</button><br>
         `
     }
     displayElement.innerHTML = displayString
@@ -86,7 +110,7 @@ function calculateTotalExpense() {
     totalExpenseSpan.innerHTML = total
 
 
-    const selectedCategory = dropdownElement.value;
+    const selectedCategory = dropdownElement.value.toLowerCase();
     let filteredTotal = 0
     const filteredExpenses = selectedCategory === 'all' ? expenses : expenses.filter(expense => {
         return expense.category.toLowerCase() === selectedCategory;
@@ -101,25 +125,37 @@ function calculateTotalExpense() {
 
 
 function editExpense(index) {
-    let editingAmount = expenses[index]
-    let newName = prompt(`Enter new expense name(replace ${expenses[index].name}): `)
-    let newAmount = prompt(`Enter new expense amount(replace ${expenses[index].amount}): `)
-    
-    if(newName === null || newAmount === null) {
-        return
+    let editingAmount = expenses[index];
+
+    let newName = prompt(`Enter new expense name (replace ${editingAmount.name}):`);
+    let newAmountInput = prompt(`Enter new expense amount (replace ${editingAmount.amount}):`);
+
+    // Check if user cancelled
+    if (newName === null || newAmountInput === null) {
+        return;
     }
-    //both prompt asks for new value
-    editingAmount.name = newName
-    editingAmount.amount = newAmount
+
+    newName = newName.trim();
+    let newAmount = Number(newAmountInput);
+
+    // Validate inputs
+    if (
+        newName === '' ||
+        newAmountInput.trim() === '' ||
+        !Number.isFinite(newAmount) ||
+        newAmount <= 0
+    ) {
+        alert('Please enter a valid name and amount.');
+        return;
+    }
+
+    // Update expense
+    editingAmount.name = newName;
+    editingAmount.amount = newAmount;
+
+    saveExpenses();
     displayExpenses();
 }
-
-
-const dropdownElement = document.querySelector('#filter-category')
-addEventListener('change', () => {
-    displayExpenses()
-    //console.log(dropdownElement.value)
-})
 
 
 displayExpenses();
